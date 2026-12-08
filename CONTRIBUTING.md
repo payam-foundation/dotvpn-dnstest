@@ -22,13 +22,21 @@ See the "Development" section of `README.md` for build and test commands.
 2. Commit with sign-off: `git commit -s`.
 3. Open a PR. The title must be a Conventional Commit (`feat: add X`, `fix(plugin): Y`); it becomes the squash commit on `main`.
 4. Required checks must pass. Merges are squash-only with a linear history.
-5. Releases are automated: release-please opens a release PR from the Conventional Commits on `main`. Merging it creates the tag `vX.Y.Z` and the release. Never tag by hand.
+5. Releases are automated: release-please opens a release PR from the Conventional Commits on `main`. Merging it creates the tag `vX.Y.Z` and the release; the tag triggers the GHCR image publish. Never tag by hand.
+
+## Release notes
+
+Feature and fix PRs must include a `## Release notes` section (or `none`).
+When release-please opens `chore(main): release X.Y.Z`, edit `CHANGELOG.md` on
+that PR before merge: rewrite squash titles into clear Added/Changed/Fixed
+bullets and Upgrade notes (Stalwart-style). Do not hand-create tags; do not
+open many parallel micro-PRs on the same files just to inflate the changelog.
 
 ### CI
 
 Required checks (exact names; renaming one needs a ruleset edit): `test`, `security`, `shellcheck`, `smoke`, `pr-title`, `dco`.
 
-`main` is not re-tested on push, so the PR run is the only CI before a merge. Run `go vet ./... && go test -race -count=1 ./...` and `scripts/smoke.sh` locally first and let CI confirm it.
+`main` is also tested on push; still treat the PR run as the merge gate. Run `go vet ./... && go test -race -count=1 ./...` and `scripts/smoke.sh` locally first and let CI confirm it.
 
 ## Licence of contributions
 
