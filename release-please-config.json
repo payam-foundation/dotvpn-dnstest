@@ -6,7 +6,62 @@
   "packages": {
     ".": {
       "release-type": "go",
-      "extra-files": ["compose.yaml"]
+      "extra-files": [
+        "compose.yaml"
+      ]
     }
-  }
+  },
+  "changelog-sections": [
+    {
+      "type": "feat",
+      "section": "Added"
+    },
+    {
+      "type": "fix",
+      "section": "Fixed"
+    },
+    {
+      "type": "perf",
+      "section": "Changed"
+    },
+    {
+      "type": "revert",
+      "section": "Changed"
+    },
+    {
+      "type": "docs",
+      "section": "Changed",
+      "hidden": true
+    },
+    {
+      "type": "ci",
+      "section": "Changed",
+      "hidden": true
+    },
+    {
+      "type": "chore",
+      "section": "Changed",
+      "hidden": true
+    },
+    {
+      "type": "test",
+      "section": "Changed",
+      "hidden": true
+    },
+    {
+      "type": "build",
+      "section": "Changed",
+      "hidden": true
+    },
+    {
+      "type": "style",
+      "section": "Changed",
+      "hidden": true
+    },
+    {
+      "type": "refactor",
+      "section": "Changed",
+      "hidden": true
+    }
+  ]
 }
